@@ -31,6 +31,7 @@ linux:
   maintainer: hAppenings Community <admin@happenings.community>
   vendor: hAppenings Community
   synopsis: Peer-to-peer requests and offers board for communities
+  icon: build/icons
   category: Network
   packageCategory: net
   desktop:

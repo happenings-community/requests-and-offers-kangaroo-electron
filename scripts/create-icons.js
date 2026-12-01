@@ -57,4 +57,19 @@ async function generateIcons() {
   const icon128x128 = await jimp.Jimp.fromBuffer(pngBuffer);
   icon128x128.resize({ w: 128, h: 128});
   icon128x128.write(path.join(iconsDir, '128x128.png'));
+
+  // Generate the Linux icon set. Given a single icon.png of a non-standard size,
+  // electron-builder installs it under hicolor/0x0, which no icon theme reads, so
+  // the application menu falls back to a generic icon. Sizes above the source
+  // resolution are skipped rather than upscaled.
+  console.log('Generating Linux icon set');
+  const linuxIconsDir = path.join(buildDir, 'icons');
+  fs.mkdirSync(linuxIconsDir, { recursive: true });
+  const source = await jimp.Jimp.fromBuffer(pngBuffer);
+  for (const size of [16, 24, 32, 48, 64, 128, 256, 512]) {
+    if (size > source.width) continue;
+    const icon = source.clone();
+    icon.resize({ w: size, h: size });
+    await icon.write(path.join(linuxIconsDir, `${size}x${size}.png`));
+  }
 }
