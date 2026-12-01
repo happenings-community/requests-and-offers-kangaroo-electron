@@ -21,14 +21,21 @@ nsis:
 mac:
   entitlementsInherit: build/entitlements.mac.plist
   notarize: false
+  category: public.app-category.social-networking
 dmg:
   artifactName: ${name}-${version}-${arch}.${ext}
 linux:
   target:
     - AppImage
     - deb
-  maintainer: electronjs.org
-  category: Utility
+  maintainer: hAppenings Community <admin@happenings.community>
+  vendor: hAppenings Community
+  synopsis: Peer-to-peer requests and offers board for communities
+  category: Network
+  packageCategory: net
+  desktop:
+    entry:
+      Keywords: requests;offers;mutual aid;community;exchange;holochain;p2p;
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: true

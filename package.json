@@ -1,6 +1,12 @@
 {
   "name": "requests-and-offers.happenings-community.kangaroo-electron",
   "version": "0.6.0-alpha.2",
+  "description": "A peer-to-peer bulletin board where community members post what they need and what they can offer, built on Holochain.",
+  "author": {
+    "name": "hAppenings Community",
+    "email": "admin@happenings.community",
+    "url": "https://github.com/happenings-community"
+  },
   "license": "CAL-1.0",
   "homepage": "https://github.com/happenings-community/requests-and-offers",
   "main": "./out/main/index.js",
